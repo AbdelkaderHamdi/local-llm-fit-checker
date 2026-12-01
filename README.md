@@ -6,8 +6,6 @@ Local LLM Fit Checker scans the machine it runs on (CPU, RAM, GPUs, VRAM), loads
 
 Built with **Tauri 2 + React 19 + TypeScript + Rust**.
 
-> **Current status:** working prototype, demo-ready on suitable hardware. Build, catalog conversion, fit estimation, and MSI packaging are verified (see [§3](#3-verified-status)); hardware scanning is implemented and must be smoke-tested on the demo machine (see [§9.2](#92-manual-smoke-test)). On the 2 GB-VRAM development laptop the recommendation list will be empty because no catalog model fits — see [Demo hardware](#demo-hardware-read-this-first) before presenting.
-
 ---
 ## Contents
 
@@ -144,8 +142,6 @@ local-llm-fit-checker/
 ├─ vite.config.ts                    Dev server on fixed port 1420
 └─ README.md                         This guide
 ```
-
-> `src/components/ModelCard.tsx` and `Recommendations.tsx` are leftovers from an earlier API shape. They are not imported by `App.tsx`; see [§12.6](#126-render-real-cards-instead-of-raw-json) before reusing them.
 
 ---
 
@@ -406,8 +402,6 @@ Because `estimate_speed()` returns 0 when bandwidth is 0, **CPU-only models can 
 - On AMD/Intel GPUs, bandwidth is 0 → speed 0 → `Tight`.
 - On machines without NVIDIA GPUs, the list is empty.
 - The CPU fallback exists but is effectively disabled.
-
-[§12.3](#123-enable-cpu-estimates-ram-bandwidth) shows how to fix it.
 
 ---
 
